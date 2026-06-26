@@ -1,0 +1,409 @@
+{
+  "info": {
+    "name": "LMS API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nama User\",\n  \"email\": \"user@test.com\",\n  \"password\": \"123456\",\n  \"role\": \"mahasiswa\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@test.com\",\n  \"password\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/users",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "users"]
+            }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/users/1",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "users", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Course",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Belajar Node.js\",\n  \"description\": \"Course pemrograman Node.js\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/course",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "course"]
+            }
+          }
+        },
+        {
+          "name": "Get All Courses",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/course",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "course"]
+            }
+          }
+        },
+        {
+          "name": "Delete Course",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/course/1",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "course", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Pemrograman\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/category",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "category"]
+            }
+          }
+        },
+        {
+          "name": "Get Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/category",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "category"]
+            }
+          }
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/category/1",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "category", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dosen",
+      "item": [
+        {
+          "name": "Create Course",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Belajar Express.js\",\n  \"description\": \"Course Express.js\",\n  \"CategoryId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/dosen/course",
+              "host": ["{{base_url}}"],
+              "path": ["dosen", "course"]
+            }
+          }
+        },
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Database\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/dosen/category",
+              "host": ["{{base_url}}"],
+              "path": ["dosen", "category"]
+            }
+          }
+        },
+        {
+          "name": "Create Module",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Pengenalan Express\",\n  \"content\": \"Express adalah framework Node.js\",\n  \"CourseId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/dosen/module",
+              "host": ["{{base_url}}"],
+              "path": ["dosen", "module"]
+            }
+          }
+        },
+        {
+          "name": "Create Assignment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Tugas 1\",\n  \"description\": \"Buat API sederhana\",\n  \"CourseId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/dosen/assignment",
+              "host": ["{{base_url}}"],
+              "path": ["dosen", "assignment"]
+            }
+          }
+        },
+        {
+          "name": "Create Quiz",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Quiz Node.js\",\n  \"courseId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/dosen/quiz",
+              "host": ["{{base_url}}"],
+              "path": ["dosen", "quiz"]
+            }
+          }
+        },
+        {
+          "name": "Create Question",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Apa itu Node.js?\",\n  \"optionA\": \"Bahasa pemrograman\",\n  \"optionB\": \"Runtime JavaScript\",\n  \"optionC\": \"Database\",\n  \"optionD\": \"Framework\",\n  \"answer\": \"B\",\n  \"QuizId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/dosen/question",
+              "host": ["{{base_url}}"],
+              "path": ["dosen", "question"]
+            }
+          }
+        },
+        {
+          "name": "Update Quiz Result (Nilai)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"score\": 85\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/dosen/quiz-result/1",
+              "host": ["{{base_url}}"],
+              "path": ["dosen", "quiz-result", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mahasiswa",
+      "item": [
+        {
+          "name": "Get Courses",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/mahasiswa/course",
+              "host": ["{{base_url}}"],
+              "path": ["mahasiswa", "course"]
+            }
+          }
+        },
+        {
+          "name": "Get Quiz + Soal",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/mahasiswa/quiz/1",
+              "host": ["{{base_url}}"],
+              "path": ["mahasiswa", "quiz", "1"]
+            }
+          }
+        },
+        {
+          "name": "Submit Assignment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileUrl\": \"https://drive.google.com/file/tugas1.pdf\",\n  \"assignmentId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/mahasiswa/submission",
+              "host": ["{{base_url}}"],
+              "path": ["mahasiswa", "submission"]
+            }
+          }
+        },
+        {
+          "name": "Submit Quiz",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quizId\": 1,\n  \"answers\": {\n    \"1\": \"B\",\n    \"2\": \"A\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/mahasiswa/quiz/submit",
+              "host": ["{{base_url}}"],
+              "path": ["mahasiswa", "quiz", "submit"]
+            }
+          }
+        },
+        {
+          "name": "Get Progress",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/mahasiswa/progress",
+              "host": ["{{base_url}}"],
+              "path": ["mahasiswa", "progress"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "token",
+      "value": "eyJhbGciOiJIUzI1NiIs..."
+    }
+  ]
+}
